@@ -1,0 +1,3 @@
+{"schemaVersion":1,"id":"taryxclient","version":"0.1.0","name":"TaryxClient","environment":"client",
+"entrypoints":{"client":["taryx.TaryxClient"]},
+"depends":{"fabricloader":">=0.20.1","minecraft":"~26.3","java":">=25","fabric-api":"*"}}
