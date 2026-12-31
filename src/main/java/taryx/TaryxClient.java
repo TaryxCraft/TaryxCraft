@@ -10,18 +10,27 @@ import net.minecraft.resources.Identifier;
 import org.lwjgl.sdl.SDLScancode;
 
 public class TaryxClient implements ClientModInitializer {
-    static final Module[] MODULES = {
-        new Module("FPS", 4, 4), new Module("CPS", 4, 24),
-        new Module("Coordinates", 4, 44), new Module("Keystrokes", 4, 66)
-    };
+    static final Module[] MODULES = Features.all();
     static KeyMapping OPEN;
+
+    static Module get(String id) {
+        for (Module m : MODULES) if (m.id.equals(id)) return m;
+        throw new IllegalArgumentException(id);
+    }
+
+    static boolean on(String id) { return get(id).enabled; }
 
     @Override
     public void onInitializeClient() {
         Config.load();
+        Tracker.start();
         OPEN = KeyMappingHelper.registerKeyMapping(new KeyMapping("Open TaryxClient",
                 InputConstants.Type.KEYBOARD, SDLScancode.SDL_SCANCODE_RSHIFT, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            Tracker.tick(mc);
+            if (mc.player != null && on("Toggle Sneak")) mc.options.keyShift.setDown(true);
+            if (mc.player != null && on("Toggle Sprint")) mc.options.keySprint.setDown(true);
+            if (on("Cinematic Camera")) mc.options.smoothCamera = true;
             while (OPEN.consumeClick()) if (mc.player != null) mc.setScreenAndShow(new MenuScreen());
         });
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("taryxclient", "hud"), (g, delta) -> {

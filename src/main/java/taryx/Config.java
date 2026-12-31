@@ -16,6 +16,7 @@ public class Config {
             Module[] saved = GSON.fromJson(Files.readString(FILE), Module[].class);
             for (Module s : saved) for (Module m : TaryxClient.MODULES) if (m.id.equals(s.id)) {
                 m.enabled = s.enabled; m.x = s.x; m.y = s.y;
+                m.noBg = s.noBg; m.a = s.a; m.b = s.b;
                 m.scale = Math.max(0.5f, Math.min(3f, s.scale));
             }
         } catch (Exception e) { System.err.println("TaryxClient config load failed: " + e); }
